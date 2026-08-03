@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Subtracting With Zeros Drill</title>
+<style>
+    * {
+        box-sizing: border-box;
+    }
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background-color: #f4f7f6;
+        color: #333;
+        margin: 0;
+        padding: 1rem;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+        min-height: 100vh;
+    }
+    
+    .app-wrapper {
+        width: 100%;
+        max-width: 90vw;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    h2 {
+        color: #2c3e50;
+        margin: 0.5rem 0 1rem 0;
+        font-size: clamp(1.4rem, 4vw, 2.2rem);
+    }
+
+    .step {
+        width: 100%;
+        margin-bottom: 1rem;
+        transition: opacity 0.3s ease;
+    }
+    .step p {
+        font-size: clamp(0.95rem, 2.5vw, 1.2rem);
+        margin-bottom: 1rem;
+    }
+    .step.hidden {
+        display: none;
+    }
+    .step.disabled {
+        opacity: 0.5;
+        pointer-events: none;
+    }
+
+    /* Side-by-Side Vertical Layout for Step 1 */
+    .step1-container {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: clamp(10px, 3vw, 30px);
+        margin-top: 0.5rem;
+        flex-wrap: nowrap;
+    }
+    .vertical-stack {
+        display: inline-flex;
+        flex-direction: column;
+        align-items: flex-end;
+        font-family: monospace;
+        font-size: clamp(1.2rem, 5vw, 2.2rem);
+        font-weight: bold;
+    }
+    .problem-display {
+        color: #2980b9;
+    }
+    .problem-display .top-row {
+        padding: 0 4px;
+    }
+    .problem-display .bottom-row {
+        border-bottom: 3px solid #2980b9;
+        padding: 0 4px 4px 4px;
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+        width: 100%;
+    }
+
+    .arrow-indicator {
+        font-size: clamp(1.2rem, 4vw, 2.2rem);
+        color: #7f8c8d;
+        font-weight: bold;
+    }
+
+    /* Step 1 Inputs */
+    .step1-inputs .step1-row {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+    .step1-inputs .step1-row.bottom {
+        border-bottom: 3px solid #333;
+        padding-bottom: 4px;
+    }
+    .step1-inputs input {
+        width: clamp(90px, 22vw, 170px);
+        font-size: clamp(1.1rem, 4.5vw, 1.8rem);
+        font-family: monospace;
+        text-align: right;
+        padding: 4px 6px;
+        border: 2px solid #bdc3c7;
+        border-radius: 6px;
+    }
+    .step1-inputs input:focus {
+        border-color: #3498db;
+        outline: none;
+    }
+    .step1-inputs input.correct-field {
+        border-color: #27ae60;
+        background-color: #e8f8f5;
+        color: #27ae60;
+    }
+
+    button {
+        background-color: #27ae60;
+        color: white;
+        border: none;
+        padding: 0.6rem 1.2rem;
+        font-size: clamp(1rem, 2.5vw, 1.2rem);
+        border-radius: 6px;
+        cursor: pointer;
+        font-weight: bold;
+        margin-top: 1rem;
+    }
+    button:hover {
+        background-color: #219653;
+    }
+    .feedback {
+        margin-top: 0.8rem;
+        font-weight: bold;
+        font-size: clamp(0.9rem, 2.5vw, 1.1rem);
+        min-height: 1.5rem;
+    }
+    .correct { color: #27ae60; }
+    .incorrect { color: #e74c3c; }
+    
+    /* Step 2 Place Value Grid */
+    .vertical-math-container {
+        display: flex;
+        justify-content: center;
+        align-items: flex-end;
+        margin-top: 0.5rem;
+    }
+    .minus-sign-step2 {
+        font-size: clamp(1.2rem, 5vw, 2.2rem);
+        font-weight: bold;
+        margin-right: clamp(6px, 2vw, 15px);
+        margin-bottom: clamp(35px, 6vw, 50px);
+    }
+    .math-grid {
+        display: flex;
+        gap: clamp(4px, 1.5vw, 10px);
+    }
+    .digit-col {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        font-size: clamp(1.2rem, 5vw, 2.2rem);
+        font-family: monospace;
+    }
+    .top-digit {
+        padding: 0 2px;
+    }
+    .bottom-digit {
+        border-bottom: 3px solid #333;
+        width: 100%;
+        text-align: center;
+        padding: 0 2px 4px 2px;
+        margin-bottom: 8px;
+    }
+    .place-input {
+        width: clamp(28px, 6.5vw, 45px) !important;
+        height: clamp(35px, 7.5vw, 50px);
+        font-size: clamp(1.1rem, 5vw, 1.8rem) !important;
+        font-family: monospace;
+        text-align: center;
+        border: 2px solid #bdc3c7;
+        border-radius: 6px;
+        padding: 0;
+    }
+    .place-input:disabled {
+        background-color: #e8f8f5;
+        border-color: #27ae60;
+        color: #27ae60;
+        font-weight: bold;
+    }
+
+    /* Final Comparison Box */
+    .summary-box {
+        margin-top: 1.2rem;
+        padding: 1rem;
+        background-color: #eaf2f8;
+        border-radius: 8px;
+        display: inline-block;
+    }
+    .summary-box.hidden {
+        display: none;
+    }
+    .summary-equations {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        font-family: monospace;
+        font-size: clamp(1.2rem, 4vw, 1.8rem);
+        font-weight: bold;
+        margin-top: 0.5rem;
+    }
+    .eq-orig { color: #2980b9; }
+    .eq-new { color: #27ae60; }
+</style>
+</head>
+<body>
+
+<div class="app-wrapper">
+    <h2>Subtracting With Zeros</h2>
+
+    <!-- Step 1 Side-by-Side Container -->
+    <div id="step1" class="step">
+        <p><strong>Step 1:</strong> Subtract 1 from both numbers so we don't have to regroup.</p>
+        
+        <div class="step1-container">
+            <!-- Original Problem (Left) -->
+            <div class="vertical-stack problem-display">
+                <div id="top-orig" class="top-row"></div>
+                <div class="bottom-row">
+                    <span>-</span>
+                    <span id="bottom-orig"></span>
+                </div>
+            </div>
+
+            <div class="arrow-indicator">➔</div>
+
+            <!-- New Inputs (Right) -->
+            <div class="vertical-stack step1-inputs">
+                <div class="step1-row">
+                    <input type="text" inputmode="numeric" id="newTopInput" oninput="checkStep1Top()">
+                </div>
+                <div class="step1-row bottom">
+                    <span style="font-size: clamp(1.2rem, 5vw, 2.2rem); font-weight: bold;">-</span>
+                    <input type="text" inputmode="numeric" id="newBottomInput" oninput="checkStep1Bottom()">
+                </div>
+            </div>
+        </div>
+        <div id="feedback1" class="feedback"></div>
+    </div>
+
+    <!-- Step 2: Vertical Place Value Subtraction -->
+    <div id="step2" class="step hidden">
+        <p><strong>Step 2:</strong> Subtract your new numbers starting from the ones place.</p>
+        <div class="vertical-math-container">
+            <div class="minus-sign-step2">-</div>
+            <div id="math-grid" class="math-grid"></div>
+        </div>
+        <div id="feedback2" class="feedback"></div>
+
+        <!-- End Comparison Summary -->
+        <div id="summary-box" class="summary-box hidden">
+            <p style="margin: 0 0 0.5rem 0; font-weight: bold; color: #34495e;">So both problems give the exact same answer!</p>
+            <div class="summary-equations">
+                <div class="eq-orig"><span id="summary-orig-eq"></span></div>
+                <div class="eq-new"><span id="summary-new-eq"></span></div>
+            </div>
+        </div>
+
+        <br>
+        <button id="next-btn" class="hidden" onclick="generateProblem()">Next Problem (Press Enter)</button>
+    </div>
+</div>
+
+<script>
+    let topNum, bottomNum;
+    let expectedNewTop, expectedNewBottom;
+    let topStr, bottomStr;
+    let currentCol = -1;
+    let isProblemComplete = false;
+
+    const formatNumber = (num) => num.toLocaleString('en-US');
+
+    function generateProblem() {
+        isProblemComplete = false;
+
+        // Reset UI
+        document.getElementById('step1').classList.remove('disabled');
+        document.getElementById('step2').classList.add('hidden');
+        document.getElementById('summary-box').classList.add('hidden');
+        document.getElementById('next-btn').classList.add('hidden');
+        
+        const topInput = document.getElementById('newTopInput');
+        const bottomInput = document.getElementById('newBottomInput');
+        
+        topInput.value = '';
+        bottomInput.value = '';
+        topInput.disabled = false;
+        bottomInput.disabled = false;
+        topInput.classList.remove('correct-field');
+        bottomInput.classList.remove('correct-field');
+        
+        document.getElementById('feedback1').textContent = '';
+        document.getElementById('feedback2').textContent = '';
+        
+        // Dynamic magnitudes from 10 to 100,000
+        const magnitudes = [10, 100, 1000, 10000, 100000];
+        const mag = magnitudes[Math.floor(Math.random() * magnitudes.length)];
+        
+        const multiplier = Math.floor(Math.random() * 9) + 1;
+        topNum = mag * multiplier;
+        
+        const minBottom = 1;
+        const maxBottom = topNum - 1;
+        bottomNum = Math.floor(Math.random() * (maxBottom - minBottom + 1)) + minBottom;
+        
+        expectedNewTop = topNum - 1;
+        expectedNewBottom = bottomNum - 1;
+
+        // Display original problem vertically on the left
+        document.getElementById('top-orig').textContent = formatNumber(topNum);
+        document.getElementById('bottom-orig').textContent = formatNumber(bottomNum);
+
+        topInput.focus();
+    }
+
+    // Auto-check Step 1 Top Number as user types
+    function checkStep1Top() {
+        const input = document.getElementById('newTopInput');
+        const userVal = parseInt(input.value.replace(/,/g, ''), 10);
+
+        if (userVal === expectedNewTop) {
+            input.classList.add('correct-field');
+            input.disabled = true;
+            document.getElementById('feedback1').textContent = "Great! Now subtract 1 from the bottom number.";
+            document.getElementById('feedback1').className = "feedback correct";
+            document.getElementById('newBottomInput').focus();
+        }
+    }
+
+    // Auto-check Step 1 Bottom Number as user types
+    function checkStep1Bottom() {
+        const input = document.getElementById('newBottomInput');
+        const userVal = parseInt(input.value.replace(/,/g, ''), 10);
+
+        if (userVal === expectedNewBottom) {
+            input.classList.add('correct-field');
+            input.disabled = true;
+            document.getElementById('feedback1').textContent = "Perfect!";
+            document.getElementById('feedback1').className = "feedback correct";
+            
+            document.getElementById('step1').classList.add('disabled');
+            setupVerticalSubtraction();
+        }
+    }
+
+    function setupVerticalSubtraction() {
+        document.getElementById('step2').classList.remove('hidden');
+        const grid = document.getElementById('math-grid');
+        grid.innerHTML = '';
+
+        topStr = String(expectedNewTop);
+        bottomStr = String(expectedNewBottom).padStart(topStr.length, ' ');
+
+        for (let i = 0; i < topStr.length; i++) {
+            const bottomDigitDisplay = bottomStr[i] === ' ' ? '&nbsp;' : bottomStr[i];
+            
+            grid.innerHTML += `
+                <div class="digit-col">
+                    <div class="top-digit">${topStr[i]}</div>
+                    <div class="bottom-digit">${bottomDigitDisplay}</div>
+                    <input type="text" inputmode="numeric" maxlength="1" 
+                           id="input-${i}" class="place-input" disabled 
+                           oninput="checkDigit(${i})">
+                </div>
+            `;
+        }
+
+        currentCol = topStr.length - 1;
+        enableCurrentColumn();
+    }
+
+    function enableCurrentColumn() {
+        const input = document.getElementById(`input-${currentCol}`);
+        input.disabled = false;
+        input.focus();
+    }
+
+    // Auto-advance Step 2 as soon as correct digit is typed
+    function checkDigit(index) {
+        const input = document.getElementById(`input-${index}`);
+        const userVal = input.value.trim();
+        if (userVal === '') return;
+
+        const topDigit = parseInt(topStr[index], 10);
+        const bottomDigit = bottomStr[index] === ' ' ? 0 : parseInt(bottomStr[index], 10);
+        const expectedVal = topDigit - bottomDigit;
+
+        const fb = document.getElementById('feedback2');
+
+        if (parseInt(userVal, 10) === expectedVal) {
+            input.disabled = true;
+            fb.textContent = "Good!";
+            fb.className = "feedback correct";
+            
+            currentCol--; // Move left to next place value
+            
+            if (currentCol >= 0) {
+                enableCurrentColumn();
+            } else {
+                // Completed problem
+                fb.textContent = "Excellent work! You solved the problem without regrouping.";
+                
+                // Show final side-by-side comparison equations
+                const finalAnswer = expectedNewTop - expectedNewBottom;
+                document.getElementById('summary-orig-eq').textContent = `${formatNumber(topNum)} - ${formatNumber(bottomNum)} = ${formatNumber(finalAnswer)}`;
+                document.getElementById('summary-new-eq').textContent = `${formatNumber(expectedNewTop)} - ${formatNumber(expectedNewBottom)} = ${formatNumber(finalAnswer)}`;
+                document.getElementById('summary-box').classList.remove('hidden');
+
+                isProblemComplete = true;
+                const nextBtn = document.getElementById('next-btn');
+                nextBtn.classList.remove('hidden');
+                nextBtn.focus();
+            }
+        } else {
+            // Clear incorrect entry without revealing answer
+            input.value = '';
+            fb.textContent = "Try again on that column.";
+            fb.className = "feedback incorrect";
+        }
+    }
+
+    // Enter key triggers next problem when finished
+    document.addEventListener('keydown', function(event) {
+        if (event.key === 'Enter' && isProblemComplete) {
+            generateProblem();
+        }
+    });
+
+    window.onload = generateProblem;
+</script>
+</body>
+</html>
